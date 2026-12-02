@@ -161,7 +161,80 @@ and write.
 
 ## Evidence
 
-The on-chain run of `tests/on_chain/smoke.mjs` is recorded here once it has finished.
+One run of `tests/on_chain/smoke.mjs` on GenLayer Studio (chain 61999) on 3 December 2026, against repository
+commit `debdfbd`, whose `examples/` notes the validators fetched by commit-pinned raw URL. Every transaction below
+reached FINALIZED; the result column is its `txExecutionResultName`. The full log is
+[`tests/on_chain/smoke-run.log`](tests/on_chain/smoke-run.log).
+
+Register: [`0x3DA2f94b9b736260B00E092c53b70B512277E2D5`](https://explorer-studio.genlayer.com/address/0x3DA2f94b9b736260B00E092c53b70B512277E2D5).
+The code deployed there is byte for byte `contracts/breaking.py` (55,687 bytes, sha256 `0c8cd97e…b24305`).
+
+**Result: 30 of 37 checks passed. The 7 that failed share one cause: the 2.5.0 challenge came back mislabelled, not
+unclear.** Every other failed check is the money and the counters following that verdict correctly.
+
+| # | Step | Transaction | Result | Votes |
+|---|---|---|---|---|
+| 1 | Deploy `contracts/breaking.py` | [0x2ad5dbdf…](https://explorer-studio.genlayer.com/tx/0x2ad5dbdff44fb48720a17e443cc43f810411f5cbbedfa36e7b886933b0005ac9) | returned | 3 agree, 2 idle |
+| 2 | PUBLISHER deposits 0.4 GEN (the bond) | [0x290566f1…](https://explorer-studio.genlayer.com/tx/0x290566f16d8fbd505fe87fb618cc7322b36f6dda7d28229bd51dd7d160f65666) | returned | 3 agree, 2 idle |
+| 3 | MIRA deposits 0.1 GEN | [0x15015818…](https://explorer-studio.genlayer.com/tx/0x1501581842bb037fb4541bc651346d2ab4861d97a2ca2d8462d8e36ae736a6f6) | returned | 3 agree, 2 idle |
+| 4 | TOMAS deposits 0.1 GEN | [0xf08886f0…](https://explorer-studio.genlayer.com/tx/0xf08886f08dd002cbc19dcbdd2aea87591661eb93efb4571087ffdddff474460d) | returned | 4 agree, 1 idle |
+| 5 | STRANGER deposits 101 GEN: refused, all of it returned in the same transaction | [0x35dea0a0…](https://explorer-studio.genlayer.com/tx/0x35dea0a0086c702cdac5b8136ad93cf15c9c1ca9b960f0ed6a1da7124a4e8731) | returned | 3 agree, 2 idle |
+| 6 | PUBLISHER registers tidyconf 2.3.0: bond 0.4, slice 0.1, challenge bond 0.05, window 40 min | [0x6368a046…](https://explorer-studio.genlayer.com/tx/0x6368a0465d8eb6325049150b0479843d8eac0fffb9174f53aaed879c86d60244) | returned | 3 agree, 2 idle |
+| 7 | STRANGER registers tidyconf again: refused | [0xbec04249…](https://explorer-studio.genlayer.com/tx/0xbec042491e3e098e051d6b68d857f376808945e66a2ac5da08b0396ba1fe47d0) | error, expected | 3 agree, 2 idle |
+| 8 | STRANGER records a release: refused | [0x62b58406…](https://explorer-studio.genlayer.com/tx/0x62b58406ff0e1e0767cfab716b7f63b9528b506376e8dfa9674898a5eafb4a3a) | error, expected | 4 agree, 1 idle |
+| 9 | PUBLISHER records 2.4.0 as minor | [0xa161aeda…](https://explorer-studio.genlayer.com/tx/0xa161aeda6f6053c156a07ad6e49eff8476081c892c167590591eb18de871b009) | returned | 3 agree, 2 idle |
+| 10 | MIRA challenges 2.4.0: mask BB, **mislabelled**, 0.1 GEN slice to MIRA | [0xbf778ba1…](https://explorer-studio.genlayer.com/tx/0xbf778ba11a9de22ab1ecddfccbb224881041ca65e79b78436773353e2dce91a8) | returned | 3 agree, 2 idle |
+| 11 | TOMAS challenges 2.4.0 again: refused, once only | [0x45fbbe05…](https://explorer-studio.genlayer.com/tx/0x45fbbe054e5546da33ab71c09ab3a5f79fb0161b132b194d0908cae924cabccf) | error, expected | 3 agree, 2 idle |
+| 12 | PUBLISHER records 2.4.1 as patch | [0x1acb4e71…](https://explorer-studio.genlayer.com/tx/0x1acb4e713e243c4d1d9516465701f488f814aa57de462dfb654b1abce0b29d0a) | returned | 3 agree, 2 idle |
+| 13 | PUBLISHER challenges its own 2.4.1: refused | [0xfc049ee7…](https://explorer-studio.genlayer.com/tx/0xfc049ee791552d19d284df2a2885209fe27b6af841d4adba46941877d82970c9) | error, expected | 4 agree, 1 idle |
+| 14 | TOMAS challenges 2.4.1, first send: the round was not carried, nothing stored | [0x77690ef2…](https://explorer-studio.genlayer.com/tx/0x77690ef2f9c694d4cf76568108b4f29a1972320a5beaf09b92eb33617cf88415) | error | 3 disagree, 2 idle |
+| 15 | TOMAS challenges 2.4.1, sent again: mask CC, **compatible**, his 0.05 GEN to PUBLISHER | [0x9b50e8a9…](https://explorer-studio.genlayer.com/tx/0x9b50e8a90f4643d8d3f18a55859c7d9321efb702660b549d774082d25491a0e7) | returned | 3 agree, 2 disagree |
+| 16 | PUBLISHER records 2.5.0 as minor | [0x5dd9ab0f…](https://explorer-studio.genlayer.com/tx/0x5dd9ab0f13dec2d4fd8b869f5edf63bf485943a41ee2013c86917039e2f84a7f) | returned | 4 agree, 1 idle |
+| 17 | MIRA challenges 2.5.0: mask BB, **mislabelled** (the run expected unclear; see below) | [0x23aa1abf…](https://explorer-studio.genlayer.com/tx/0x23aa1abf35d9ffb359697e4f7a8ff28b81e5ba5393896169c9a08b3b246b4f55) | returned | 3 agree, 1 disagree, 1 idle |
+| 18 | PUBLISHER records 2.6.1 as minor after 2.5.0: refused by the code, no model asked | [0xca541426…](https://explorer-studio.genlayer.com/tx/0xca541426a47703ebe8790755953b235e826474ab9f2a6ddfbb42dbe1e8d9bc5a) | error, expected | 3 agree, 2 idle |
+| 19 | PUBLISHER records 3.0.0 as major | [0xc6a383c8…](https://explorer-studio.genlayer.com/tx/0xc6a383c8766a9eace8bf89c8c048c6bd860a584048efbeb1169a169abdd21177) | returned | 4 agree, 1 idle |
+| 20 | STRANGER challenges the major 3.0.0: refused | [0x175e970a…](https://explorer-studio.genlayer.com/tx/0x175e970a5e7f635aa387f748dabcb8b0afbcb336afa9d4be7b5b9198df79028f) | error, expected | 4 agree, 1 idle |
+| 21 | PUBLISHER records 3.0.1 as patch | [0xce601ef6…](https://explorer-studio.genlayer.com/tx/0xce601ef624a2ba26f65d87bd644236fc852990c2f90bdbc1653286540499692c) | returned | 3 agree, 2 idle |
+| 22 | PUBLISHER takes its bond while 3.0.1 is open: refused | [0x1682360f…](https://explorer-studio.genlayer.com/tx/0x1682360fce40d9181b197a58f1a60c5c0c5ac6a68f1d28683f3e03c7da5ba61c) | error, expected | 4 agree, 1 idle |
+| 23 | MIRA challenges 3.0.1 after its window: refused, final | [0x6282f2ac…](https://explorer-studio.genlayer.com/tx/0x6282f2acb38b999bd297c2a3d3db04341ba2175adfad470c3e9aa5311d1ed8a1) | error, expected | 4 agree, 1 idle |
+| 24 | STRANGER takes the bond: refused | [0x148f4962…](https://explorer-studio.genlayer.com/tx/0x148f496224da64a9b2351a9545e85fc9ffa66211c0e5bf423409b4d1c8e8327a) | error, expected | 3 agree, 2 idle |
+| 25 | PUBLISHER takes back what is left of its bond: 0.2 GEN | [0x8a81a86e…](https://explorer-studio.genlayer.com/tx/0x8a81a86e7b62aa836411d7bbd7a454375ca2b0e5f482ebef1885a012b5eb2935) | returned | 4 agree, 1 idle |
+| 26 | PUBLISHER withdraws 0.25 GEN | [0x0824bbdc…](https://explorer-studio.genlayer.com/tx/0x0824bbdcd2f48690a7014ed60479974f6d37616c6844f39eba742403b95d3002) | returned | 3 agree, 2 idle |
+| 27 | MIRA withdraws 0.3 GEN | [0x72225d2b…](https://explorer-studio.genlayer.com/tx/0x72225d2be0ace3b023332d565b33423167632bab604b7526229b1d12a8b2c328) | returned | 4 agree, 1 idle |
+| 28 | TOMAS withdraws 0.05 GEN | [0xfb41756e…](https://explorer-studio.genlayer.com/tx/0xfb41756ef90939026f7b874d559e01770ac826fc2348334060cc4ff51ac68893) | returned | 3 agree, 2 idle |
+| 29 | STRANGER withdraws with no credit: refused | [0xe57fc384…](https://explorer-studio.genlayer.com/tx/0xe57fc384fd9b022997e34fd9059c3d9df4365e39cb2bc5c4ebcabbc4bb749af9) | error, expected | 3 agree, 2 idle |
+
+### The one disagreement
+
+The 2.5.0 notes say the interpolation engine was rewritten and that the maintainers "do not know which, if any"
+configurations expand differently. The run expected `unclear`. The network read them, in both orders, as
+`breaking` (mask `BB`, 3 agree, 1 disagree, 1 idle), so 2.5.0 was settled as mislabelled: MIRA kept her bond and
+took a second 0.1 GEN slice. That is a reading of the notes, not a fault in the code: release notes that admit they
+cannot rule out changed behaviour, under a minor label, were judged a breaking change.
+
+From there the money moved exactly as the mislabelled rule says, and every failed check is that and nothing else:
+`safe_upgrade(2.4.1, 2.5.0)` reads `unsafe` (expected `unclear`); `package` counts 2 mislabelled, 1 compatible,
+0 unclear, 0.2 GEN of slices paid; the publisher takes back 0.2 GEN, not 0.3; and the withdrawals and the money table
+differ by exactly one slice. Recomputed under the verdict the network gave, the table balances to the atto:
+
+| Account | In | Out | Money | Fees paid | Wallet change measured |
+|---|---|---|---|---|---|
+| PUBLISHER | 0.4 | 0.25 (bond 0.2 left + TOMAS's 0.05) | −0.15 | 0.001070335750040229 | −0.151070335750040229 |
+| MIRA | 0.1 | 0.3 (her bond 0.1 + two slices 0.2) | +0.2 | 0.000678640250021527 | +0.199321359749978473 |
+| TOMAS | 0.1 | 0.05 (one bond lost, one kept) | −0.05 | 0.000678623000020821 | −0.050678623000020821 |
+| STRANGER | 0 (101 sent, 101 returned) | 0 | 0 | 0.000519444500018350 | −0.000519444500018350 |
+
+The money column sums to zero, each measured change is the money less exactly that account's own fees, and the
+contract ends holding 0 (`stats()`: 0.6 GEN deposited, 0.6 GEN withdrawn, 101 GEN returned).
+
+For a consumer of `safe_upgrade`, such as an auto-updater, uncertainty read as unsafe is the conservative side: it
+holds back an upgrade whose own notes cannot vouch for it. The `unclear` branch (mixed masks, money left where it
+was, `safe_upgrade` reading `unclear`) is covered by the offline tests in `tests/test_pure.py`; it was not reached
+on chain in this run, and the run was not repeated to fish for it.
+
+One more thing the log shows: the first send of TOMAS's 2.4.1 challenge was not carried by the validators
+(0 agree, 3 disagree), so it stored nothing and the script sent it again; the second round carried `CC` with
+3 agree and 2 disagree. A challenge that is not carried changes no state, which is why sending it again was safe.
 
 ## Licence
 

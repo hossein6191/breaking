@@ -142,11 +142,30 @@ is final by design, and the view says so.
   genlayer-js 2.0.0 works on Studio for deploys and writes, with leader and validator time-unit allocations of 600;
   `estimateTransactionFeesForWrite` fails for a payable write. What a transaction cost is
   `fee_accounting.paid_fee_value - total_refunded` once `fee_accounting.status` is `settled`.
+- *measured* the on-chain run (3 December 2026, register `0x3DA2f94b9b736260B00E092c53b70B512277E2D5`): 30 of 37
+  checks passed; every transaction reached FINALIZED. The deployed code is byte for byte `contracts/breaking.py`
+  (55,687 bytes). Each verdict took one round of web fetch plus two prompts per validator, as designed.
+- *measured* the 2.4.0 notes (removed function, renamed option, new error) were read `BB` by every validator that
+  voted (3 agree): mislabelled. The honest 2.4.1 notes were read `CC`, but only on the second send: the first round
+  was not carried (0 agree, 3 disagree) and stored nothing; the second carried with 3 agree, 2 disagree. The
+  closed answer is stable for clear notes and less stable for a patch whose fix changes visible output.
+- *measured* the 2.5.0 notes, which say the engine was rewritten and the maintainers do not know whether results
+  changed, were read `BB` in both orders (3 agree, 1 disagree, 1 idle): mislabelled, not the `unclear` the run
+  expected. The seven failed checks are all that one verdict followed through: `safe_upgrade(2.4.1, 2.5.0)` reads
+  `unsafe`, two slices paid instead of one, 0.2 GEN of bond returned instead of 0.3, and the withdrawals and money
+  table one slice apart. Recomputed under that verdict, every wallet ends at its money less its own fees to the
+  atto, and the contract ends at 0. The run was not repeated. Kept as is: the question asks whether a consumer can
+  rely on the label, and notes that cannot vouch for compatibility fail that test; for an auto-updater it is the
+  conservative side. The `unclear` branch is verified offline only.
+- *measured* the refusals (deposit over the cap, second registration, stranger's record, second challenge, own
+  challenge, out-of-order version, challenge of a major, early and stranger bond release, late challenge, empty
+  withdraw) each finished with the expected `UserError` and moved no money; the 101 GEN over-cap deposit came back in
+  the same transaction.
 
 ## 10. Verified, and not verified
 
 Verified: 120 offline tests, including a comparison of `safe_upgrade` with a plain walk over every range of a
-19-release history; 116 of 116 mutants killed (`tests/MUTATIONS.md`); the on-chain run in the README.
+19-release history; 116 of 116 mutants killed (`tests/MUTATIONS.md`); the on-chain run in the README (30 of 37 checks; the seven misses are the one 2.5.0 verdict, section 9).
 
 Not verified: verdicts from other models than Studio's validators; notes much longer than the demo's (the limit is
 12,000 bytes, judged whole); packages with thousands of releases on chain (the cost of every call is bounded by

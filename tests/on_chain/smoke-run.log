@@ -1,0 +1,114 @@
+[15:32:11] PUBLISHER 0x5DD7472dC2599bfcc679d1469fD6E1E711F0AAde
+           MIRA      0xe381958D4F5D2B4B430b13e35d8402E13708db2E
+           TOMAS     0xBd8cBAfa11d2903DdE03132D060f0b8E271D5E5C
+           STRANGER  0x5e8060CcCfee61A09696AA78321e4a7C5a865F76
+           notes under https://raw.githubusercontent.com/hossein6191/breaking/debdfbd22288179c1a090cb4abe8356e41f84082/examples/
+
+[15:32:11] ---- phase A: deploy, credit, the package, and the refusals code can make
+      [15:32:56] PUBLISHER deploy breaking.py  0x2ad5dbdff44fb48720a17e443cc43f810411f5cbbedfa36e7b886933b0005ac9  FINALIZED FINISHED_WITH_RETURN  3 agree, 0 disagree, 2 idle  0x3DA2f94b9b736260B00E092c53b70B512277E2D5
+PASS  PUBLISHER deploys contracts/breaking.py with quoted fees: FINALIZED, FINISHED_WITH_RETURN  - 3 agree, 0 disagree, 2 idle  0x3DA2f94b9b736260B00E092c53b70B512277E2D5
+      [15:33:38] PUBLISHER deposit() +0.4 GEN  0x290566f16d8fbd505fe87fb618cc7322b36f6dda7d28229bd51dd7d160f65666  FINALIZED FINISHED_WITH_RETURN  3 agree, 0 disagree, 2 idle  fee 78630250002823
+PASS  PUBLISHER deposits 0.4 GEN of credit, the bond  - 3 agree, 0 disagree, 2 idle
+      [15:34:19] MIRA deposit() +0.1 GEN  0x1501581842bb037fb4541bc651346d2ab4861d97a2ca2d8462d8e36ae736a6f6  FINALIZED FINISHED_WITH_RETURN  3 agree, 0 disagree, 2 idle  fee 78630250002823
+PASS  MIRA deposits 0.1 GEN of credit, two challenge bonds  - 3 agree, 0 disagree, 2 idle
+      [15:35:01] TOMAS deposit() +0.1 GEN  0xf08886f08dd002cbc19dcbdd2aea87591661eb93efb4571087ffdddff474460d  FINALIZED FINISHED_WITH_RETURN  4 agree, 0 disagree, 1 idle  fee 78630750003529
+PASS  TOMAS deposits 0.1 GEN of credit, two challenge bonds  - 4 agree, 0 disagree, 1 idle
+      [15:35:44] STRANGER deposit() +101 GEN  0x35dea0a0086c702cdac5b8136ad93cf15c9c1ca9b960f0ed6a1da7124a4e8731  FINALIZED FINISHED_WITH_RETURN  3 agree, 0 disagree, 2 idle  fee 126304500002823
+PASS  STRANGER deposits 101 GEN, over the 100 GEN cap: refused, every atto back in the same transaction  - 3 agree, 0 disagree, 2 idle  one deposit adds at most 100000000000000000000 atto
+      [15:36:27] PUBLISHER register_package(tidyconf, 2.3.0, 400000000000000000, 50000000000000000, 2400)  0x6368a0465d8eb6325049150b0479843d8eac0fffb9174f53aaed879c86d60244  FINALIZED FINISHED_WITH_RETURN  3 agree, 0 disagree, 2 idle  fee 78636750002823
+PASS  PUBLISHER registers tidyconf 2.3.0: a 0.4 GEN bond in slices of 0.1, a 0.05 GEN challenge bond, a 40-minute window  - 3 agree, 0 disagree, 2 idle  {"ok": true, "package": "tidyconf", "publisher": "0x5dd7472dc2599bfcc679d1469fd6e1e711f0aade", "version": "2.3.0", "bond": "400000000000000000", "slice": "10000
+      [15:37:10] STRANGER register_package(tidyconf, 9.0.0, 400000000000000000, 50000000000000000, 2400)  0xbec042491e3e098e051d6b68d857f376808945e66a2ac5da08b0396ba1fe47d0  FINALIZED FINISHED_WITH_ERROR  3 agree, 0 disagree, 2 idle  fee 78628000002823
+PASS  STRANGER registers tidyconf again: refused, a name is registered once  - 3 agree, 0 disagree, 2 idle  [EXPECTED] the name tidyconf is registered already
+      [15:37:52] STRANGER record_release(tidyconf, 2.4.0, 2.3.0, minor, https://raw.githubusercont, bb55014ee2d22b134cf38d84ec)  0x62b58406ff0e1e0767cfab716b7f63b9528b506376e8dfa9674898a5eafb4a3a  FINALIZED FINISHED_WITH_ERROR  4 agree, 0 disagree, 1 idle  fee 78628000003529
+PASS  STRANGER records a release of tidyconf: refused, only the publisher records  - 4 agree, 0 disagree, 1 idle  [EXPECTED] only the publisher of tidyconf records its releases
+
+[15:37:52] ---- phase B: releases, one challenge round each, and the consumer view
+      [15:38:39] PUBLISHER record_release(tidyconf, 2.4.0, 2.3.0, minor, https://raw.githubusercont, bb55014ee2d22b134cf38d84ec)  0xa161aeda6f6053c156a07ad6e49eff8476081c892c167590591eb18de871b009  FINALIZED FINISHED_WITH_RETURN  3 agree, 0 disagree, 2 idle  fee 78637750002823
+PASS  PUBLISHER records 2.4.0 as a minor release, open to challenge for 40 minutes  - 3 agree, 0 disagree, 2 idle  {"ok": true, "package": "tidyconf", "release": 2, "version": "2.4.0", "previous": "2.3.0", "bump": "minor", "challengeable": true, "window_e
+      [15:39:31] MIRA challenge(tidyconf, 2.4.0, load_file() was removed an)  0xbf778ba11a9de22ab1ecddfccbb224881041ca65e79b78436773353e2dce91a8  FINALIZED FINISHED_WITH_RETURN  3 agree, 0 disagree, 2 idle  fee 79007500002823
+PASS  MIRA challenges 2.4.0 (load_file removed, strict renamed, duplicate keys now an error): mask BB, mislabelled, her bond kept and a 0.1 GEN slice  - 3 agree, 0 disagree, 2 idle  {"page":"ok","mask":"BB","outcome":"mislabelled"}
+      [15:40:12] TOMAS challenge(tidyconf, 2.4.0, The duplicate-key change a)  0x45fbbe054e5546da33ab71c09ab3a5f79fb0161b132b194d0908cae924cabccf  FINALIZED FINISHED_WITH_ERROR  3 agree, 0 disagree, 2 idle  fee 78628000002823
+PASS  TOMAS challenges 2.4.0 again: refused, each release is challenged once  - 3 agree, 0 disagree, 2 idle  [EXPECTED] 2.4.0 of tidyconf was challenged already, in C1; each release is challenged once
+      [15:40:54] PUBLISHER record_release(tidyconf, 2.4.1, 2.4.0, patch, https://raw.githubusercont, 6b29a699e79a63479002bf8f4c)  0x1acb4e713e243c4d1d9516465701f488f814aa57de462dfb654b1abce0b29d0a  FINALIZED FINISHED_WITH_RETURN  3 agree, 0 disagree, 2 idle  fee 78636250002823
+PASS  PUBLISHER records 2.4.1 as a patch release, open to challenge for 40 minutes  - 3 agree, 0 disagree, 2 idle  {"ok": true, "package": "tidyconf", "release": 3, "version": "2.4.1", "previous": "2.4.0", "bump": "patch", "challengeable": true, "window_e
+      [15:41:36] PUBLISHER challenge(tidyconf, 2.4.1, I want this patch on the r)  0xfc049ee791552d19d284df2a2885209fe27b6af841d4adba46941877d82970c9  FINALIZED FINISHED_WITH_ERROR  4 agree, 0 disagree, 1 idle  fee 78628000003529
+PASS  PUBLISHER challenges its own 2.4.1: refused  - 4 agree, 0 disagree, 1 idle  [EXPECTED] the publisher of tidyconf may not challenge its own release
+      [15:43:53] TOMAS challenge(tidyconf, 2.4.1, The empty-file fix changes)  0x77690ef2f9c694d4cf76568108b4f29a1972320a5beaf09b92eb33617cf88415  FINALIZED FINISHED_WITH_ERROR  0 agree, 3 disagree, 2 idle  fee 316056000008823
+      the validators did not carry that round (0 agree, 3 disagree, 2 idle), so nothing was stored; sending it again
+      [15:44:44] TOMAS challenge(tidyconf, 2.4.1, The empty-file fix changes)  0x9b50e8a90f4643d8d3f18a55859c7d9321efb702660b549d774082d25491a0e7  FINALIZED FINISHED_WITH_RETURN  3 agree, 2 disagree, 0 idle  fee 79002750002823
+PASS  TOMAS challenges the honest 2.4.1: mask CC, compatible, his 0.05 GEN bond to PUBLISHER  - 0 agree, 3 disagree, 2 idle, then 3 agree, 2 disagree, 0 idle  {"page":"ok","mask":"CC","outcome":"compatible"}
+      [15:45:26] PUBLISHER record_release(tidyconf, 2.5.0, 2.4.1, minor, https://raw.githubusercont, d1ee5ebe776a5c0cbda009c197)  0x5dd9ab0f13dec2d4fd8b869f5edf63bf485943a41ee2013c86917039e2f84a7f  FINALIZED FINISHED_WITH_RETURN  4 agree, 0 disagree, 1 idle  fee 78635000003529
+PASS  PUBLISHER records 2.5.0 as a minor release, open to challenge for 40 minutes  - 4 agree, 0 disagree, 1 idle  {"ok": true, "package": "tidyconf", "release": 4, "version": "2.5.0", "previous": "2.4.1", "bump": "minor", "challengeable": true, "window_e
+      [15:47:37] MIRA challenge(tidyconf, 2.5.0, The interpolation engine w)  0x23aa1abf35d9ffb359697e4f7a8ff28b81e5ba5393896169c9a08b3b246b4f55  FINALIZED FINISHED_WITH_RETURN  3 agree, 1 disagree, 1 idle  fee 316069000008823
+FAIL  MIRA challenges 2.5.0, whose notes say they do not know: mask BB, unclear, both bonds stay  - 3 agree, 1 disagree, 1 idle  {"page":"ok","mask":"BB","outcome":"mislabelled"}
+      [15:48:17] PUBLISHER record_release(tidyconf, 2.6.1, 2.5.0, minor, https://raw.githubusercont, 00000000000000000000000000)  0xca541426a47703ebe8790755953b235e826474ab9f2a6ddfbb42dbe1e8d9bc5a  FINALIZED FINISHED_WITH_ERROR  3 agree, 0 disagree, 2 idle  fee 78628000002823
+PASS  PUBLISHER records 2.6.1 as a minor release after 2.5.0: refused by the code, no model asked  - 3 agree, 0 disagree, 2 idle  [EXPECTED] 2.6.1 does not follow 2.5.0 as a minor release
+      [15:49:01] PUBLISHER record_release(tidyconf, 3.0.0, 2.5.0, major, https://raw.githubusercont, b91e2ab718842c3a32a2f358a8)  0xc6a383c8766a9eace8bf89c8c048c6bd860a584048efbeb1169a169abdd21177  FINALIZED FINISHED_WITH_RETURN  4 agree, 0 disagree, 1 idle  fee 78637750003529
+PASS  PUBLISHER records 3.0.0 as a major release, which cannot be challenged  - 4 agree, 0 disagree, 1 idle  {"ok": true, "package": "tidyconf", "release": 5, "version": "3.0.0", "previous": "2.5.0", "bump": "major", "challengeable": false, "window_
+      [15:49:40] STRANGER challenge(tidyconf, 3.0.0, load() returns an object n)  0x175e970a5e7f635aa387f748dabcb8b0afbcb336afa9d4be7b5b9198df79028f  FINALIZED FINISHED_WITH_ERROR  4 agree, 0 disagree, 1 idle  fee 78628000003529
+PASS  STRANGER challenges the major 3.0.0: refused, a major release admits breakage  - 4 agree, 0 disagree, 1 idle  [EXPECTED] 3.0.0 is a major release: it admits breakage, so there is nothing to challenge
+      [15:50:21] PUBLISHER record_release(tidyconf, 3.0.1, 3.0.0, patch, https://raw.githubusercont, 5d55fb0668c297da8a5b556893)  0xce601ef624a2ba26f65d87bd644236fc852990c2f90bdbc1653286540499692c  FINALIZED FINISHED_WITH_RETURN  3 agree, 0 disagree, 2 idle  fee 78636500002823
+PASS  PUBLISHER records 3.0.1 as a patch release, open to challenge for 40 minutes  - 3 agree, 0 disagree, 2 idle  {"ok": true, "package": "tidyconf", "release": 6, "version": "3.0.1", "previous": "3.0.0", "bump": "patch", "challengeable": true, "window_e
+FAIL  safe_upgrade reads 2.3.0->2.4.0 unsafe, 2.4.0->2.4.1 safe, 2.4.1->2.5.0 unclear, 2.5.0->3.0.0 unsafe, 3.0.0->3.0.1 pending, 2.3.0->3.0.1 unsafe  - unsafe, safe, unsafe, unsafe, pending, unsafe
+      [15:51:21] PUBLISHER release_bond(tidyconf)  0x1682360fce40d9181b197a58f1a60c5c0c5ac6a68f1d28683f3e03c7da5ba61c  FINALIZED FINISHED_WITH_ERROR  4 agree, 0 disagree, 1 idle  fee 78628000003529
+PASS  PUBLISHER takes its bond back while 3.0.1 is open to challenge: refused  - 4 agree, 0 disagree, 1 idle  [EXPECTED] a release of tidyconf is open to challenge until 1796228982
+
+[15:51:21] ---- phase C: the last window ends, the bond, the code read back, the money
+      [15:51:21] waiting 2321 s, by the chain clock, for the last window of tidyconf to end
+      [16:01:23] waiting 1719 s, by the chain clock, for the last window of tidyconf to end
+      [16:11:24] waiting 1118 s, by the chain clock, for the last window of tidyconf to end
+      [16:21:26] waiting 517 s, by the chain clock, for the last window of tidyconf to end
+PASS  after its window, 3.0.1 reads final and safe_upgrade(3.0.0, 3.0.1) reads safe  - {"answer":"safe","status":"final"}
+      [16:30:54] MIRA challenge(tidyconf, 3.0.1, The README typo fix might )  0x6282f2acb38b999bd297c2a3d3db04341ba2175adfad470c3e9aa5311d1ed8a1  FINALIZED FINISHED_WITH_ERROR  4 agree, 0 disagree, 1 idle  fee 78628000003529
+PASS  MIRA challenges 3.0.1 after its window: refused, it is final  - 4 agree, 0 disagree, 1 idle  [EXPECTED] the window of 3.0.1 ended at 1796228982; it is final
+      [16:31:40] STRANGER release_bond(tidyconf)  0x148f496224da64a9b2351a9545e85fc9ffa66211c0e5bf423409b4d1c8e8327a  FINALIZED FINISHED_WITH_ERROR  3 agree, 0 disagree, 2 idle  fee 78628000002823
+PASS  STRANGER takes the bond: refused  - 3 agree, 0 disagree, 2 idle  [EXPECTED] only the publisher of tidyconf takes its bond back
+      [16:32:20] PUBLISHER release_bond(tidyconf)  0x8a81a86e7b62aa836411d7bbd7a454375ca2b0e5f482ebef1885a012b5eb2935  FINALIZED FINISHED_WITH_RETURN  4 agree, 0 disagree, 1 idle  fee 78629750003529
+FAIL  PUBLISHER takes back what is left of its bond: 0.3 GEN into credit  - 4 agree, 0 disagree, 1 idle  {"ok": true, "package": "tidyconf", "released": "200000000000000000", "credit": "250000000000000000"}
+PASS  the code deployed at 0x3DA2f94b9b736260B00E092c53b70B512277E2D5 is byte for byte contracts/breaking.py  - 55687 bytes, sha256 0c8cd97ec1d5a82ecfeb4d7d4682a9d122be79e2d69f6eb8c73106d188b24305
+FAIL  package(tidyconf): six releases, latest 3.0.1, one each mislabelled, compatible and unclear, 0.1 GEN of slices paid, no bond left  - {"package":"tidyconf","publisher":"0x5dd7472dc2599bfcc679d1469fd6e1e711f0aade","bond":"400000000000000000","slice":"100000000000000000","bond_left":"0","challenge_bond":"50000000000000000","window":2400,"releases":6,"latest":"3.0.1","last_window_end":1796228982,"slices_paid":"200000000000000000","mislabelled":2,"compatible":1,"unclear":0,"unreadable":0,"registered_at":1796225746,"now":1796229141}
+PASS  challenge_of(C1) keeps MIRA's reason word for word, the mask and the sha256 of the notes the validators read  - {"mask":"BB","sha":"bb55014ee2d22b134cf38d84ecd08965c0f5e3eadc777a5361526a827ab99785","outcome":"mislabelled"}
+PASS  rules() publishes the question word for word and the comparison
+PASS  before the withdrawals the contract holds exactly the credit it owes, no bond left  - 600000000000000000 held, stats {"credit_total":"600000000000000000","bonds_total":"0"}
+      [16:33:13] PUBLISHER withdraw()  0x0824bbdcd2f48690a7014ed60479974f6d37616c6844f39eba742403b95d3002  FINALIZED FINISHED_WITH_RETURN  3 agree, 0 disagree, 2 idle  fee 126305500002823
+FAIL  PUBLISHER withdraws 0.35 GEN of credit, and its wallet shows it, less the fee  - 3 agree, 0 disagree, 2 idle  delta 249873694499997177, want 349873694499997177
+      [16:38:30] MIRA withdraw()  0x72225d2be0ace3b023332d565b33423167632bab604b7526229b1d12a8b2c328  FINALIZED FINISHED_WITH_RETURN  4 agree, 0 disagree, 1 idle  fee 126305500003529
+FAIL  MIRA withdraws 0.2 GEN of credit, and its wallet shows it, less the fee  - 4 agree, 0 disagree, 1 idle  delta 299873694499996471, want 199873694499996471
+      [16:43:46] TOMAS withdraw()  0xfb41756ef90939026f7b874d559e01770ac826fc2348334060cc4ff51ac68893  FINALIZED FINISHED_WITH_RETURN  3 agree, 0 disagree, 2 idle  fee 126305500002823
+PASS  TOMAS withdraws 0.05 GEN of credit, and its wallet shows it, less the fee  - 3 agree, 0 disagree, 2 idle  delta 49873694499997177, want 49873694499997177
+      [16:44:31] STRANGER withdraw()  0xe57fc384fd9b022997e34fd9059c3d9df4365e39cb2bc5c4ebcabbc4bb749af9  FINALIZED FINISHED_WITH_ERROR  3 agree, 0 disagree, 2 idle  fee 78628000002823
+PASS  STRANGER withdraws with no credit: refused  - 3 agree, 0 disagree, 2 idle  [EXPECTED] this address holds no credit
+PASS  the contract ends holding nothing, and stats() agrees  - 0 held, {"held":"0","deposited":"600000000000000000","withdrawn":"600000000000000000","returned":"101000000000000000000"}
+FAIL  every wallet ends where the money table says, less exactly the fees its own transactions paid: PUBLISHER -0.05 (in 0.4, out 0.35), MIRA +0.1 (in 0.1, out 0.2), TOMAS -0.05 (in 0.1, out 0.05), STRANGER 0  - PUBLISHER -0.15107033575004022 (money -0.05, fees 0.001070335750040229)  MIRA 0.19932135974997847 (money 0.1, fees 0.000678640250021527)  TOMAS -0.05067862300002082 (money -0.05, fees 0.000678623000020821)  STRANGER -0.00051944450001835 (money 0, fees 0.00051944450001835)
+
+30 passed, 7 failed
+Breaking: 0x3DA2f94b9b736260B00E092c53b70B512277E2D5  https://explorer-studio.genlayer.com/address/0x3DA2f94b9b736260B00E092c53b70B512277E2D5
+transactions: 29 in 28 steps; sent a second time: challenge_2.4.1
+deploy               0x2ad5dbdff44fb48720a17e443cc43f810411f5cbbedfa36e7b886933b0005ac9 FINALIZED FINISHED_WITH_RETURN 3 agree, 0 disagree, 2 idle
+deposit_publisher    0x290566f16d8fbd505fe87fb618cc7322b36f6dda7d28229bd51dd7d160f65666 FINALIZED FINISHED_WITH_RETURN 3 agree, 0 disagree, 2 idle
+deposit_mira         0x1501581842bb037fb4541bc651346d2ab4861d97a2ca2d8462d8e36ae736a6f6 FINALIZED FINISHED_WITH_RETURN 3 agree, 0 disagree, 2 idle
+deposit_tomas        0xf08886f08dd002cbc19dcbdd2aea87591661eb93efb4571087ffdddff474460d FINALIZED FINISHED_WITH_RETURN 4 agree, 0 disagree, 1 idle
+depositOver          0x35dea0a0086c702cdac5b8136ad93cf15c9c1ca9b960f0ed6a1da7124a4e8731 FINALIZED FINISHED_WITH_RETURN 3 agree, 0 disagree, 2 idle
+register             0x6368a0465d8eb6325049150b0479843d8eac0fffb9174f53aaed879c86d60244 FINALIZED FINISHED_WITH_RETURN 3 agree, 0 disagree, 2 idle
+registerStranger     0xbec042491e3e098e051d6b68d857f376808945e66a2ac5da08b0396ba1fe47d0 FINALIZED FINISHED_WITH_ERROR 3 agree, 0 disagree, 2 idle
+recordStranger       0x62b58406ff0e1e0767cfab716b7f63b9528b506376e8dfa9674898a5eafb4a3a FINALIZED FINISHED_WITH_ERROR 4 agree, 0 disagree, 1 idle
+record_2.4.0         0xa161aeda6f6053c156a07ad6e49eff8476081c892c167590591eb18de871b009 FINALIZED FINISHED_WITH_RETURN 3 agree, 0 disagree, 2 idle
+challenge_2.4.0      0xbf778ba11a9de22ab1ecddfccbb224881041ca65e79b78436773353e2dce91a8 FINALIZED FINISHED_WITH_RETURN 3 agree, 0 disagree, 2 idle
+challengeAgain       0x45fbbe054e5546da33ab71c09ab3a5f79fb0161b132b194d0908cae924cabccf FINALIZED FINISHED_WITH_ERROR 3 agree, 0 disagree, 2 idle
+record_2.4.1         0x1acb4e713e243c4d1d9516465701f488f814aa57de462dfb654b1abce0b29d0a FINALIZED FINISHED_WITH_RETURN 3 agree, 0 disagree, 2 idle
+challengeOwn         0xfc049ee791552d19d284df2a2885209fe27b6af841d4adba46941877d82970c9 FINALIZED FINISHED_WITH_ERROR 4 agree, 0 disagree, 1 idle
+challenge_2.4.1      0x77690ef2f9c694d4cf76568108b4f29a1972320a5beaf09b92eb33617cf88415 FINALIZED FINISHED_WITH_ERROR 0 agree, 3 disagree, 2 idle | 0x9b50e8a90f4643d8d3f18a55859c7d9321efb702660b549d774082d25491a0e7 FINALIZED FINISHED_WITH_RETURN 3 agree, 2 disagree, 0 idle
+record_2.5.0         0x5dd9ab0f13dec2d4fd8b869f5edf63bf485943a41ee2013c86917039e2f84a7f FINALIZED FINISHED_WITH_RETURN 4 agree, 0 disagree, 1 idle
+challenge_2.5.0      0x23aa1abf35d9ffb359697e4f7a8ff28b81e5ba5393896169c9a08b3b246b4f55 FINALIZED FINISHED_WITH_RETURN 3 agree, 1 disagree, 1 idle
+recordSkip           0xca541426a47703ebe8790755953b235e826474ab9f2a6ddfbb42dbe1e8d9bc5a FINALIZED FINISHED_WITH_ERROR 3 agree, 0 disagree, 2 idle
+record_3.0.0         0xc6a383c8766a9eace8bf89c8c048c6bd860a584048efbeb1169a169abdd21177 FINALIZED FINISHED_WITH_RETURN 4 agree, 0 disagree, 1 idle
+challengeMajor       0x175e970a5e7f635aa387f748dabcb8b0afbcb336afa9d4be7b5b9198df79028f FINALIZED FINISHED_WITH_ERROR 4 agree, 0 disagree, 1 idle
+record_3.0.1         0xce601ef624a2ba26f65d87bd644236fc852990c2f90bdbc1653286540499692c FINALIZED FINISHED_WITH_RETURN 3 agree, 0 disagree, 2 idle
+releaseBondEarly     0x1682360fce40d9181b197a58f1a60c5c0c5ac6a68f1d28683f3e03c7da5ba61c FINALIZED FINISHED_WITH_ERROR 4 agree, 0 disagree, 1 idle
+challengeLate        0x6282f2acb38b999bd297c2a3d3db04341ba2175adfad470c3e9aa5311d1ed8a1 FINALIZED FINISHED_WITH_ERROR 4 agree, 0 disagree, 1 idle
+releaseBondStranger  0x148f496224da64a9b2351a9545e85fc9ffa66211c0e5bf423409b4d1c8e8327a FINALIZED FINISHED_WITH_ERROR 3 agree, 0 disagree, 2 idle
+releaseBond          0x8a81a86e7b62aa836411d7bbd7a454375ca2b0e5f482ebef1885a012b5eb2935 FINALIZED FINISHED_WITH_RETURN 4 agree, 0 disagree, 1 idle
+withdraw_publisher   0x0824bbdcd2f48690a7014ed60479974f6d37616c6844f39eba742403b95d3002 FINALIZED FINISHED_WITH_RETURN 3 agree, 0 disagree, 2 idle
+withdraw_mira        0x72225d2be0ace3b023332d565b33423167632bab604b7526229b1d12a8b2c328 FINALIZED FINISHED_WITH_RETURN 4 agree, 0 disagree, 1 idle
+withdraw_tomas       0xfb41756ef90939026f7b874d559e01770ac826fc2348334060cc4ff51ac68893 FINALIZED FINISHED_WITH_RETURN 3 agree, 0 disagree, 2 idle
+withdrawStranger     0xe57fc384fd9b022997e34fd9059c3d9df4365e39cb2bc5c4ebcabbc4bb749af9 FINALIZED FINISHED_WITH_ERROR 3 agree, 0 disagree, 2 idle
